@@ -1,7 +1,7 @@
 Summary: A utility for displaying and/or setting hard disk parameters
 Name: hdparm
 Version: 9.58
-Release: 5%{?dist}
+Release: 1%{?dist}
 License: BSD
 URL:    https://sourceforge.net/projects/%{name}/
 Source: https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
@@ -37,6 +37,9 @@ install -c -m 644 hdparm.8 $RPM_BUILD_ROOT/%{_mandir}/man8
 %{_mandir}/man8/hdparm.8*
 
 %changelog
+* Tue Mar  2 2021 Justin Vreeland <jvreeland@twitter.com> - 9.58-1
+- Reset release to 1 for hyperscale sig
+
 * Tue Mar  2 2021 Justin Vreeland <jvreeland@twitter.com> - 9.58-5
 - Rebuild for CentOS-8-Stream Hyperscale
 
