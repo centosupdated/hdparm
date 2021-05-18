@@ -8,6 +8,7 @@ Source: https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
 Patch0: %{name}-9.43-ditch_dead_code.patch
 Patch1: %{name}-9.43-close_fd.patch
 Patch2: %{name}-9.43-get_geom.patch
+Patch3: %{name}-9.54-dco_calc.patch
 
 BuildRequires: gcc
 BuildRequires: make
@@ -37,6 +38,9 @@ install -c -m 644 hdparm.8 $RPM_BUILD_ROOT/%{_mandir}/man8
 %{_mandir}/man8/hdparm.8*
 
 %changelog
+* Tue May 18 2021 Justin Vreeland <jvreeland@twitter.com> - 9.58-2
+- add dco-calc.path
+
 * Tue Mar  2 2021 Justin Vreeland <jvreeland@twitter.com> - 9.58-1
 - Reset release to 1 for hyperscale sig
 
