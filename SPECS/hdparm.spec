@@ -1,7 +1,7 @@
 Summary: A utility for displaying and/or setting hard disk parameters
 Name: hdparm
 Version: 9.54
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: BSD
 URL:    http://sourceforge.net/projects/%{name}/
 Source: http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
@@ -10,6 +10,7 @@ Patch1: %{name}-9.43-close_fd.patch
 Patch2: %{name}-9.43-get_geom.patch
 Patch3: %{name}-9.54-sysmacros.patch
 Patch4: %{name}-9.54-resourceleak-fixes.patch
+Patch5: %{name}-9.54-resourceleak-fixes-2.patch
 
 %description
 Hdparm is a useful system utility for setting (E)IDE hard drive
@@ -37,6 +38,9 @@ install -c -m 644 hdparm.8 $RPM_BUILD_ROOT/%{_mandir}/man8
 %{_mandir}/man8/hdparm.8*
 
 %changelog
+* Fri Nov 06 2020 Tomas Bzatek <tbzatek@redhat.com> - 9.54-3
+- fix invalid pointer free (#1833092)
+
 * Thu Oct 04 2018 Karsten Hopp <karsten@redhat.com> - 9.54-2
 - fix resource leaks
 
