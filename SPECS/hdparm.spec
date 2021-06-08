@@ -1,17 +1,21 @@
 Summary: A utility for displaying and/or setting hard disk parameters
 Name: hdparm
-Version: 9.58
-Release: 2%{?dist}
+Version: 9.62
+Release: 1%{?dist}
 License: BSD
 URL:    https://sourceforge.net/projects/%{name}/
 Source: https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
-Patch0: %{name}-9.43-ditch_dead_code.patch
+Patch0: %{name}-9.60-ditch_dead_code.patch
 Patch1: %{name}-9.43-close_fd.patch
 Patch2: %{name}-9.43-get_geom.patch
-Patch3: %{name}-9.54-dco_calc.patch
+Patch3: %{name}-9.54-resourceleak-fixes.patch
+Patch4: %{name}-9.54-resourceleak-fixes-2.patch
+Patch5: %{name}-9.60-sysfs-fclose.patch
 
 BuildRequires: gcc
 BuildRequires: make
+
+Provides: /sbin/hdparm
 
 %description
 Hdparm is a useful system utility for setting (E)IDE hard drive
@@ -25,27 +29,36 @@ performance and to spin down hard drives for power conservation.
 CFLAGS="$RPM_OPT_FLAGS" %make_build STRIP=/bin/true LDFLAGS="$RPM_LD_FLAGS"
 
 %install
-mkdir -p $RPM_BUILD_ROOT/sbin
-mkdir -p $RPM_BUILD_ROOT/%{_mandir}/man8
-install -c -m 755 hdparm $RPM_BUILD_ROOT/sbin/hdparm
-install -c -m 644 hdparm.8 $RPM_BUILD_ROOT/%{_mandir}/man8
+mkdir -p $RPM_BUILD_ROOT%{_sbindir}
+mkdir -p $RPM_BUILD_ROOT%{_mandir}/man8
+install -c -m 755 hdparm $RPM_BUILD_ROOT%{_sbindir}/hdparm
+install -c -m 644 hdparm.8 $RPM_BUILD_ROOT%{_mandir}/man8
 
 
 %files
 %doc hdparm.lsm Changelog README.acoustic TODO
 %license LICENSE.TXT
-/sbin/hdparm
+%{_sbindir}/hdparm
 %{_mandir}/man8/hdparm.8*
 
 %changelog
-* Tue May 18 2021 Justin Vreeland <jvreeland@twitter.com> - 9.58-2
-- add dco-calc.path https://bugzilla.redhat.com/show_bug.cgi?id=1959918
+* Mon Jun  7 2021 Justin Vreeland <vreeland.justin@gmail.com> - 9.62-1
+- CentOS 8 Stream Hyperscale SIG release
 
-* Tue Mar  2 2021 Justin Vreeland <jvreeland@twitter.com> - 9.58-1
-- Reset release to 1 for hyperscale sig
+* Thu May 20 2021 Tomas Bzatek <tbzatek@redhat.com> - 9.62-1
+- New upstream version 9.62 (#1961841)
 
-* Tue Mar  2 2021 Justin Vreeland <jvreeland@twitter.com> - 9.58-5
-- Rebuild for CentOS-8-Stream Hyperscale
+* Fri Apr 16 2021 Tomas Bzatek <tbzatek@redhat.com> - 9.60-4
+- Fix fclose() on sysfs file write
+
+* Fri Apr 16 2021 Mohan Boddu <mboddu@redhat.com> - 9.60-3
+- Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
+
+* Thu Apr 15 2021 Tomas Bzatek <tbzatek@redhat.com> - 9.60-2
+- Move hdparm binary to /usr/sbin
+
+* Fri Apr 09 2021 Tomas Bzatek <tbzatek@redhat.com> - 9.60-1
+- New upstream version 9.60 (#1947860)
 
 * Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 9.58-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild

@@ -1,7 +1,6 @@
-Index: hdparm-9.43/sgio.c
-===================================================================
---- hdparm-9.43.orig/sgio.c
-+++ hdparm-9.43/sgio.c
+diff -up hdparm-9.60/sgio.c.bak hdparm-9.60/sgio.c
+--- hdparm-9.60/sgio.c.bak	2019-01-03 23:37:54.000000000 +0100
++++ hdparm-9.60/sgio.c	2021-04-07 16:10:36.971836569 +0200
 @@ -17,6 +17,10 @@
  
  #include <linux/hdreg.h>
@@ -22,7 +21,7 @@ Index: hdparm-9.43/sgio.c
  
  	if (tf->command == ATA_OP_PIDENTIFY)
  		prefer12 = 0;
-@@ -302,14 +306,16 @@ int sg16 (int fd, int rw, int dma, struc
+@@ -306,14 +310,16 @@ int sg16 (int fd, int rw, int dma, struc
  
  	desc = sb + 8;
  	if (io_hdr.driver_status != SG_DRIVER_SENSE) {
@@ -44,4 +43,4 @@ Index: hdparm-9.43/sgio.c
 +#endif
  		}
  	} else if (sb[0] != 0x72 || sb[7] < 14 || desc[0] != 0x09 || desc[1] < 0x0c) {
- 		dump_bytes("SG_IO: bad/missing sense data, sb[]", sb, sizeof(sb));
+ 		if (verbose || tf->command != ATA_OP_IDENTIFY)
