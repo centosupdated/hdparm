@@ -1,7 +1,7 @@
 Summary: A utility for displaying and/or setting hard disk parameters
 Name: hdparm
 Version: 9.62
-Release: 2%{?dist}
+Release: 2%{?dist}.1
 License: BSD
 URL:    https://sourceforge.net/projects/%{name}/
 Source: https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
@@ -42,6 +42,9 @@ install -c -m 644 hdparm.8 $RPM_BUILD_ROOT%{_mandir}/man8
 %{_mandir}/man8/hdparm.8*
 
 %changelog
+* Wed Mar 01 2023 Michel Alexandre Salim <salimma@centosproject.org> - 9.62-2.1
+- Rebuild to fix vendor tag
+
 * Thu Sep 30 2021 Justin Vreeland <jvreeland@twitter.com> - 9.62-2
 - Bump release for aarch64
 
